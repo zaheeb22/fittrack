@@ -59,12 +59,14 @@ async function loadRecords() {
   find('refresh').textContent = 'Loading…';
   showMessage('error', '');
   try {
-    const [members, workouts, challenges] = await Promise.all([
-      api('/members'), api('/workouts'), api('/challenges')
-    ]);
-    const progress = await Promise.all(challenges.map(async (challenge) => [
-      challenge.id, await api(`/challenges/${challenge.id}/progress`)
-    ]));
+    // This sends one request at a time to reduce database connections on the free hosting plan.
+    const members = await api('/members');
+    const workouts = await api('/workouts');
+    const challenges = await api('/challenges');
+    const progress = [];
+    for (const challenge of challenges) {
+      progress.push([challenge.id, await api(`/challenges/${challenge.id}/progress`)]);
+    }
     memberAccounts = access.role === 'ADMIN' && access.authEnabled ? await api('/accounts') : [];
     // The screen data changes only after all requests finish successfully.
     records.members = members;
