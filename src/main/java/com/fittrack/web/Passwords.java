@@ -13,8 +13,8 @@ final class Passwords {
   private Passwords() {}
 
   static String hash(String password) {
-    if (password == null || password.length() < 16 || password.length() > 200)
-      throw new IllegalArgumentException("Use a password of 16 to 200 characters");
+    if (password == null || password.length() < 8 || password.length() > 200)
+      throw new IllegalArgumentException("Use a password of 8 to 200 characters");
     byte[] salt = new byte[16];
     new SecureRandom().nextBytes(salt);
     return Base64.getEncoder().encodeToString(salt)

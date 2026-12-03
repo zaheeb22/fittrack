@@ -32,8 +32,8 @@ public final class ServerSettings {
           "Set both FITTRACK_ADMIN_USER and FITTRACK_ADMIN_PASSWORD");
     if (this.username.contains(":"))
       throw new IllegalArgumentException("Sign-in name cannot contain a colon");
-    if (!this.password.isEmpty() && this.password.length() < 16)
-      throw new IllegalArgumentException("Use a sign-in password of at least 16 characters");
+    if (!this.password.isEmpty() && this.password.length() < 8)
+      throw new IllegalArgumentException("Use a sign-in password of at least 8 characters");
     boolean localOnly = host.equals("127.0.0.1") || host.equals("localhost") || host.equals("::1");
     if (!localOnly && !hasSignIn())
       throw new IllegalArgumentException(

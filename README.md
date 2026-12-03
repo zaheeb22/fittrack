@@ -439,7 +439,7 @@ These settings apply to processes launched from that Terminal window. They do no
 | `FITTRACK_DB_PASSWORD`    | Lets Java connect to MySQL                   |
 | `FITTRACK_ADMIN_PASSWORD` | Lets a person sign in to the webpage and API |
 
-Local loopback access can run without admin variables. If admin variables are already set, the sign-in checks still apply. Both admin variables must be present together; the password needs at least 16 characters and the username cannot contain `:`. `FITTRACK_BIND_HOST=0.0.0.0` allows access from outside the container and requires these sign-in details.
+Local loopback access can run without admin variables. If admin variables are already set, the sign-in checks still apply. Both admin variables must be present together; the password needs at least 8 characters and the username cannot contain `:`. `FITTRACK_BIND_HOST=0.0.0.0` allows access from outside the container and requires these sign-in details.
 
 ## 10. Understand environment variables and .env
 
@@ -466,7 +466,7 @@ FITTRACK_BIND_HOST='127.0.0.1'
 FITTRACK_PORT='8081'
 ```
 
-Replace the placeholders; keep quotes around values. For local MySQL, use the localhost URL from section 9. To enable webpage sign-in, also add `FITTRACK_ADMIN_USER` and a `FITTRACK_ADMIN_PASSWORD` of at least 16 characters. Remove the template's admin entries if you do not want local sign-in. Passwords containing a single quote need proper shell escaping; interactive password entry avoids that issue.
+Replace the placeholders; keep quotes around values. For local MySQL, use the localhost URL from section 9. To enable webpage sign-in, also add `FITTRACK_ADMIN_USER` and a `FITTRACK_ADMIN_PASSWORD` of at least 8 characters. Remove the template's admin entries if you do not want local sign-in. Passwords containing a single quote need proper shell escaping; interactive password entry avoids that issue.
 
 Load your own trusted shell-format `.env` from **Terminal** before starting Java:
 
@@ -515,7 +515,7 @@ Here, a workout plan means an existing challenge or fitness goal. Completed work
 
 1. Start the app in MySQL mode with admin sign-in enabled, then sign in as the admin.
 2. Open **Members**. Add the member's profile first if it does not exist.
-3. Choose **Set up login** beside that member. Enter a unique username and a password of 16 to 200 characters. Usernames allow letters, numbers and `@ . _ + -`, with 3 to 100 characters. The member email is suggested; it can be replaced. Usernames are not case-sensitive.
+3. Choose **Set up login** beside that member. Enter a unique username and a password of 8 to 200 characters. Usernames allow letters, numbers and `@ . _ + -`, with 3 to 100 characters. The member email is suggested; it can be replaced. Usernames are not case-sensitive.
 4. Save the login. Share the details with that member privately.
 5. Log out. The member signs in at the same `/login` page with their own details. They see **My profile**, their workout history and their challenges. Their challenges have a Delete button. They cannot add or edit records.
 
@@ -746,7 +746,7 @@ This project already has `origin`. Check it with `git remote -v`; do not repeat 
 | `FITTRACK_DB_USER`        | `fittrack_playpullno`, or a configured application database user                                         |
 | `FITTRACK_DB_PASSWORD`    | The matching Filess.io user's database password                                                     |
 | `FITTRACK_ADMIN_USER`     | Chosen FitTrack sign-in username, with no colon                                                 |
-| `FITTRACK_ADMIN_PASSWORD` | Unique FitTrack sign-in password of at least 16 characters                                      |
+| `FITTRACK_ADMIN_PASSWORD` | Unique FitTrack sign-in password of at least 8 characters                                      |
 
 Set `FITTRACK_PORT` to `8081` as well, or remove it so Java uses `PORT`. These variables control the web server, not MySQL. Keep `3306` in the database URL only. `FITTRACK_API_URL` is used by test scripts and is not required by the hosted app.
 
@@ -771,7 +771,7 @@ Vercel redeploys do not create tables or execute the sample SQL. Filess.io store
 | `Build first: ./scripts/mvn package`               | The JAR is missing. Build the project before using`scripts/run`.                                                                              |
 | `Address already in use`                           | Another server has the port. Stop the old instance or choose another`FITTRACK_PORT`.                                                          |
 | `Set FITTRACK_DB_URL` or another missing setting   | Supply that environment variable in the process that launches Java.`.env` is not loaded automatically.                                        |
-| `Use a sign-in password of at least 16 characters` | Set a longer`FITTRACK_ADMIN_PASSWORD`; redeploy if hosted.                                                                                    |
+| `Use a sign-in password of at least 8 characters` | Set a longer`FITTRACK_ADMIN_PASSWORD`; redeploy if hosted.                                                                                    |
 | HTTP 401                                             | Sign-in is required or the credentials are incorrect. Use the admin variables or the member login given by the admin. Sign in again at `/login` if the session has ended. |
 | `Access denied for user`                           | Check the database username, password and account permissions. This is separate from webpage sign-in.                                           |
 | `No database selected`                             | Run`USE fittrack_playpullno;` for Filess.io or `USE fittrack;` locally before table commands.                                                             |

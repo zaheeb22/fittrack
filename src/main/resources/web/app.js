@@ -366,9 +366,9 @@ function openAccount(member, account) {
   find('form-fields').replaceChildren();
   showMessage('form-error', '');
   addField('username', 'Username', 'text', account?.username ?? member.email, { maxLength: 100 });
-  addField('password', 'New password', 'password', '', { maxLength: 200, help: 'Use 16 to 200 characters.' });
+  addField('password', 'New password', 'password', '', { maxLength: 200, help: 'Use 8 to 200 characters.' });
   const password = find('record-form').elements.namedItem('password');
-  password.minLength = 16;
+  password.minLength = 8;
   password.autocomplete = 'new-password';
   recordDialog.showModal();
 }

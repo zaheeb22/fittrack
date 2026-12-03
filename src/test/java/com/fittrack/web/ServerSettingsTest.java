@@ -37,6 +37,14 @@ class ServerSettingsTest {
   }
 
   @Test
+  void acceptsEightCharacterPasswordsAndRejectsSeven() {
+    assertTrue(new ServerSettings("0.0.0.0", 8080, "owner", "test1234").hasSignIn());
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new ServerSettings("0.0.0.0", 8080, "owner", "test123"));
+  }
+
+  @Test
   void rejectsInvalidPorts() {
     assertThrows(
         IllegalArgumentException.class,
